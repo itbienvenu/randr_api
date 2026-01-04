@@ -21,9 +21,6 @@ export class BlogService {
     async findOne(slug: string): Promise<Post> {
         const post = await this.postModel.findOne({ slug });
         if (!post) {
-            // Auto-create if not exists? Or throw. 
-            // For this use case, we might want to return null and let frontend handle or auto-create.
-            // Let's return null to be safe, or throw specific.
             throw new NotFoundException(`Post with slug ${slug} not found`);
         }
         // Increment views
